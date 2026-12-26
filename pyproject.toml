@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "street-runner"
+version = "0.1.0"
+description = "Boston street-running coverage data foundation"
+requires-python = ">=3.11"
+dependencies = [
+  "osmnx>=2.0",
+  "networkx>=3.2",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "fitparse>=1.2",
+  "folium>=0.16",
+  "tqdm>=4.66",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+street-runner = "street_runner.modules.cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["street_runner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
