@@ -13,6 +13,7 @@ from street_runner.modules.coverage.coverage import activity_is_current, match_t
 from street_runner.modules.graph.graph import (
     DEFAULT_CACHE,
     DEFAULT_DATABASE,
+    DATA_DIR,
     build_graph,
     get_edge_flags,
     include_all,
@@ -22,7 +23,7 @@ from street_runner.modules.graph.graph import (
     tag_values,
 )
 from street_runner.modules.ingest.ingest import iter_run_activities
-from street_runner.modules.report.report import generate_report
+from street_runner.modules.report.report import DEFAULT_MAP, generate_report
 
 
 def _add_paths(parser: argparse.ArgumentParser) -> None:
@@ -91,7 +92,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     build = commands.add_parser("build-graph", help="Download and cache Boston's OSM street graph")
     _add_paths(build)
-    build.add_argument("--plot", type=Path, default=Path("data/boston_graph.png"), help="Static sanity-plot path")
+    build.add_argument("--plot", type=Path, default=DATA_DIR / "boston_graph.png", help="Static sanity-plot path")
     build.add_argument("--force", action="store_true", help="Redownload and rebuild an existing graph cache")
 
     ingest = commands.add_parser("ingest", help="Import run traces from a Strava bulk export")
@@ -104,7 +105,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     report = commands.add_parser("report", help="Print progress and generate the interactive map")
     _add_paths(report)
-    report.add_argument("--output", type=Path, default=Path("data/progress.html"))
+    report.add_argument("--output", type=Path, default=DEFAULT_MAP)
 
     exclude = commands.add_parser("exclude", help="Preview and exclude edges by OSM tag or name")
     _add_paths(exclude)

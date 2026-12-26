@@ -15,8 +15,24 @@ from shapely.geometry import Polygon
 
 PLACE = "Boston, Massachusetts, USA"
 METRIC_CRS = "EPSG:32619"
-DEFAULT_CACHE = Path("data/boston.graphml")
-DEFAULT_DATABASE = Path("data/progress.sqlite3")
+
+
+def _find_project_root(start_dir: Path | None = None) -> Path:
+    """Find the repository root from the current directory or source location."""
+    current = (start_dir or Path.cwd()).resolve()
+    for candidate in (current, *current.parents):
+        if (candidate / "pyproject.toml").is_file():
+            return candidate
+    for candidate in Path(__file__).resolve().parents:
+        if (candidate / "pyproject.toml").is_file():
+            return candidate
+    return current
+
+
+PROJECT_ROOT = _find_project_root()
+DATA_DIR = PROJECT_ROOT / "data"
+DEFAULT_CACHE = DATA_DIR / "boston.graphml"
+DEFAULT_DATABASE = DATA_DIR / "progress.sqlite3"
 EDGE_TAGS = (
     "access",
     "service",

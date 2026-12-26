@@ -6,8 +6,26 @@ from pathlib import Path
 import networkx as nx
 from shapely.geometry import LineString
 
-from street_runner.modules.graph.graph import ensure_database, iter_edges, set_edge_flags
-from street_runner.modules.report.report import generate_map
+from street_runner.modules.graph.graph import (
+    PROJECT_ROOT,
+    _find_project_root,
+    ensure_database,
+    iter_edges,
+    set_edge_flags,
+)
+from street_runner.modules.cli.cli import _build_parser
+from street_runner.modules.report.report import DEFAULT_MAP, generate_map
+
+
+def test_report_command_defaults_to_pages_output() -> None:
+    args = _build_parser().parse_args(["report"])
+
+    assert DEFAULT_MAP == PROJECT_ROOT / "docs/progress.html"
+    assert args.output == DEFAULT_MAP
+
+
+def test_project_root_is_found_when_started_in_package_folder() -> None:
+    assert _find_project_root(PROJECT_ROOT / "street_runner") == PROJECT_ROOT
 
 
 def test_map_contains_only_covered_included_edges(tmp_path: Path) -> None:

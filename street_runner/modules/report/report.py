@@ -14,10 +14,16 @@ from pyproj import Transformer
 from shapely.geometry import LineString, mapping
 from shapely.ops import transform as transform_geometry
 
-from street_runner.modules.graph.graph import DEFAULT_DATABASE, get_edge_flags, iter_edges, tag_values
+from street_runner.modules.graph.graph import (
+    DEFAULT_DATABASE,
+    PROJECT_ROOT,
+    get_edge_flags,
+    iter_edges,
+    tag_values,
+)
 
 METRIC_TO_WGS84 = Transformer.from_crs("EPSG:32619", "EPSG:4326", always_xy=True)
-DEFAULT_MAP = Path("data/progress.html")
+DEFAULT_MAP = PROJECT_ROOT / "docs/progress.html"
 BOSTON_CENTER = (42.355, -71.06)
 
 
