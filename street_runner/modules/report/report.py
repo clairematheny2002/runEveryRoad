@@ -125,8 +125,8 @@ def generate_map(
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for edge_id, u, v, _, data in iter_edges(graph):
         include, _ = flags.get(edge_id, (True, None))
-        covered = edge_id in covered_ids
-        color = "#8a8f98" if not include else ("#168a62" if covered else "#cf4d3d")
+        if not include or edge_id not in covered_ids:
+            continue
         geometry = _edge_geometry(graph, u, v, data)
         wgs_geometry = transform_geometry(METRIC_TO_WGS84.transform, geometry)
         for highway in _highway_labels(data.get("highway")):
@@ -137,9 +137,9 @@ def generate_map(
                     "properties": {
                         "name": ", ".join(tag_values(data.get("name"))) or "Unnamed road",
                         "highway": highway,
-                        "status": "excluded" if not include else ("covered" if covered else "uncovered"),
+                        "status": "covered",
                         "length_m": round(float(data.get("length", 0.0)), 1),
-                        "style": {"color": color, "weight": 3, "opacity": 0.85},
+                        "style": {"color": "#168a62", "weight": 3, "opacity": 0.85},
                     },
                 }
             )

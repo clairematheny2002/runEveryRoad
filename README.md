@@ -8,11 +8,9 @@ I'm trying to run every street and path in Boston. It's a pretty big city-sized 
 
 I'm setting up GitHub Pages for the map, so this link may show a 404 until I publish the first report.
 
-Once it's live, you can pan and zoom around Boston, toggle highway types in the layer control, and hover over a segment to see its street name, category, coverage status, and length.
+Once it's live, you can pan and zoom around Boston, toggle highway types in the layer control, and hover over a segment I've run to see its street name, category, and length. To keep the page quick to open, the map shows my covered streets only; it doesn't draw every unrun street.
 
-- Green means I've run it.
-- Red means it's still on my list.
-- Gray means I've excluded it from my progress totals.
+- Green lines show streets I've run.
 
 The map is a snapshot, not a live Strava feed. I'll refresh it when I update and republish my progress. The street lines are included in the page; the OpenStreetMap background needs an internet connection.
 
