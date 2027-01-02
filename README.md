@@ -20,6 +20,8 @@ I compare my GPS tracks with Boston's OpenStreetMap street network. GPS can wand
 
 The code is split into small Python packages for building the street graph, importing my activities, matching runs to streets, and making the report. My raw Strava export, local graph cache, and progress database stay on my computer; the generated map is the one data artifact I deliberately publish.
 
+For the behind-the-scenes data flow, see the [architecture guide](ARCHITECTURE.md).
+
 ## A Note on Privacy and Map Data
 
 The map shows the streets I've run, so it can reveal places and routines. I review it before publishing. The map uses OpenStreetMap data and background tiles, with attribution shown on the map. Background tiles load as you view the page and follow the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/); I don't bulk-download them.
